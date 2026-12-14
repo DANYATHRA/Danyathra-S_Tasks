@@ -31,7 +31,6 @@ methods = [("Usual value, past 4 weeks, adjusted to the day (chosen)", CH, "No")
 log = pd.read_csv(_paths.OUT / "imputation_log.csv", keep_default_na=False)   # "null" is a label here
 daily = pd.read_csv(_paths.OUT / "daily_series.csv", parse_dates=["Date"])
 blank, zero = (log.gap_type == "null").sum(), (log.gap_type == "outage_zero").sum()
-BLOG_ESTIMATE = 12258          # published by Seattle Bike Blog, 7 December 2026
 first, last = daily.Date.min(), daily.Date.max()
 day = lambda t: t.strftime("%d %B %Y").lstrip("0")
 busy = fc[chosen].nlargest(2).index.sort_values()
@@ -48,7 +47,7 @@ s = [P("Seven-Day Forecast of Fremont Bridge Crossings", TITLE),
        "calendar; no timestamps were repeated or missing. The spring DST change leaves one expected blank 02:00 hour each year, "
        "while the autumn DST change records only one 01:00 row, leaving ambiguity over whether it spans one hour or two. A null "
        f"check found {blank} blank hours on 18 April 2023, and a 24-hour zero-run rule flagged {zero} outage hours in November "
-       "2026, matching a reported sensor fault."),
+       "2026 (treated as missing data rather than genuine zero ridership)."),
      P("Missing-Value Imputation", HEAD),
      P("To choose how to estimate missing hours (imputation), I hid known hours and compared each method's MAE, the "
        "average miss in crossings per hour."),
@@ -56,8 +55,9 @@ s = [P("Seven-Day Forecast of Fremont Bridge Crossings", TITLE),
            [[label, sim(S11, k), sim(S5, k), p] for label, k, p in methods], [.49, .17, .17, .17]),
      P("I selected the best-performing causal method—one that never uses future days. It relies only on earlier weeks and "
        "observed hours from the same day, which remains valid because every forecast starts at midnight. This method estimates "
-       f"{n(check[CH]['november_outage'])} crossings lost during the November outage (higher than the {n(BLOG_ESTIMATE)} "
-       f"reported by Seattle Bike Blog, so it should be treated as approximate). Leaving those outage hours as zeros instead of "
+       f"{n(check[CH]['november_outage'])} crossings lost during the November outage (higher than the "
+       f"{n(check['Median of 2 weeks either side']['november_outage'])} from a two-sided benchmark, so it should be treated as "
+       "approximate). Leaving those outage hours as zeros instead of "
        f"imputing them would have pulled the December forecast down from {n(f['week_total'])} to {n(f['zeros_total'])}."),
      P("Time-Series Analysis", HEAD),
      shot(T_DIR, "fig1_exploration"),
@@ -105,8 +105,9 @@ s += [row([table(rows, [.14, .11, .16, .11]), shot(T_DIR, "fig3_forecast")], [.5
         f"{hm['MAE']:.1f} crossings/hour compared with {hn['MAE']:.1f} for the hourly seasonal naive baseline. Because near-zero "
         "nighttime counts distort standard percentage errors, hourly accuracy is reported using WAPE (weighted absolute percentage error)."),
       P("Limitations and Future Work", HEAD),
-      P("The model knows nothing about weather or events, the counter fault was only two weeks before the forecast, and new "
-        "equipment in 2025 may make older data less comparable. The figures are planning estimates, not promises. Adding a "
-        "weather forecast would be the first improvement to try.")]
+      P("The model relies solely on historical counts and calendar features in the dataset without external weather or event data, "
+        "the November outage occurred only two weeks before the forecast, and the abrupt mid-2025 shift in sidewalk shares may "
+        "make earlier observations less comparable. Accordingly, these figures are statistical planning estimates rather than "
+        "guarantees.")]
 
 build(_paths.TASK / "report" / "task-2-forecasting-report.pdf", s, "Task 2: Forecasting Technical Report | Danyathra S")

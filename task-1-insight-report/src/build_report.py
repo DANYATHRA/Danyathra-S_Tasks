@@ -67,33 +67,38 @@ s = [P("Bicycle Traffic on Seattle's Fremont Bridge", TITLE),
        "<b>All insights below use observed readings only.</b>"),
      P("Monthly, Seasonal and Annual Trends", HEAD),
      row([shot(T, "fig1_monthly_by_year"), shot(T, "fig2_long_term")], [.625, .375]),
-     P(f"Ridership follows strong seasonal and growth cycles (Figures 1 and 2). Summer averages <b>{n(season['Summer'])}</b> "
-       f"crossings/day—over double winter's <b>{n(season['Winter'])}</b>—while spring (<b>{n(season['Spring'])}</b>) and autumn "
-       f"(<b>{n(season['Autumn'])}</b>) fall in between; monthly means peak in July (<b>{n(f['peak_month'])}</b>/day) and dip in "
-       f"December (<b>{n(f['low_month'])}</b>/day). Across 327 matched January-November days each year, total volume grew from "
-       f"<b>{n(y['2023']['total'])}</b> (2023) to <b>{n(y['2024']['total'])}</b> (2024, +{y['2024']['change_pct']:.1f}%), "
-       f"<b>{n(y['2025']['total'])}</b> (2025, +{y['2025']['change_pct']:.1f}%), and <b>{n(y['2026']['total'])}</b> (2026, "
-       f"+{y['2026']['change_pct']:.1f}%), surpassing 2019's prior peak (<b>{n(f['annual']['2019'])}</b>) after "
-       f"dropping to <b>{n(f['annual']['2021'])}</b> in 2021."),
+     row([
+         P(f"<b>Monthly &amp; seasonal cycle (Figure 1).</b> Summer averages <b>{n(season['Summer'])}</b> crossings/day—"
+           f"more than double winter's <b>{n(season['Winter'])}</b>—with spring (<b>{n(season['Spring'])}</b>) and autumn "
+           f"(<b>{n(season['Autumn'])}</b>) in between. Monthly averages peak in July (<b>{n(f['peak_month'])}</b>/day) "
+           f"and bottom out in December (<b>{n(f['low_month'])}</b>/day)."),
+         P(f"<b>Annual growth (Figure 2).</b> Across 327 matched January-November days each year, total volume rose from "
+           f"<b>{n(y['2023']['total'])}</b> (2023) to <b>{n(y['2024']['total'])}</b> (2024, +{y['2024']['change_pct']:.1f}%), "
+           f"<b>{n(y['2025']['total'])}</b> (2025, +{y['2025']['change_pct']:.1f}%), and <b>{n(y['2026']['total'])}</b> (2026, "
+           f"+{y['2026']['change_pct']:.1f}%), surpassing 2019's peak (<b>{n(f['annual']['2019'])}</b>) after 2021's low (<b>{n(f['annual']['2021'])}</b>).")
+     ], [.625, .375], gap=10),
      PageBreak(),
      P("Hourly and Weekly Patterns", HEAD),
      row([shot(T, "fig3_hourly_profile"), shot(T, "fig4_counters_hourly")], [.5, .5]),
-     P(f"Weekday and weekend travel serve distinctly different purposes (Figures 3 and 4). Weekdays exhibit a sharp bimodal "
-       f"commuter profile peaking at <b>{pk['am_hour']:02d}:00</b> (<b>{n(pk['am'])}</b> crossings/hour) and <b>{pk['pm_hour']:02d}:00</b> "
-       f"(<b>{n(pk['pm'])}</b> crossings/hour), averaging <b>{n(wk['weekday_mean'])}</b> crossings/day. By contrast, weekends form a "
-       f"single midday curve peaking gently around <b>{pk['weekend_hour']}:00</b> (<b>{n(pk['weekend'])}</b> crossings/hour) and "
-       f"averaging <b>{n(wk['weekend_mean'])}</b> crossings/day. Weekdays were busier than weekends in <b>{wk['pct_weeks_weekday_higher']:.1f}%</b> "
-       f"of the {wk['weeks']} observed weeks (95% bootstrap CI: <b>{n(wk['ci_low'])} to {n(wk['ci_high'])}</b> more crossings/day). "
-       f"Figure 4 also highlights a clear directional split in 2026: morning commuters favor the West pathway (<b>{n(side['2026|8']['West'])}</b> "
-       f"vs. <b>{n(side['2026|8']['East'])}</b>/hour at 08:00), whereas evening commuters favor the East pathway (<b>{n(side['2026|17']['East'])}</b> "
-       f"vs. <b>{n(side['2026|17']['West'])}</b>/hour at 17:00)."),
+     row([
+         P(f"<b>Weekday vs. weekend shape (Figure 3).</b> Weekdays show a bimodal commuter profile peaking at "
+           f"<b>{pk['am_hour']:02d}:00</b> (<b>{n(pk['am'])}</b>/hr) and <b>{pk['pm_hour']:02d}:00</b> (<b>{n(pk['pm'])}</b>/hr), "
+           f"averaging <b>{n(wk['weekday_mean'])}</b>/day. Weekends form a gentle midday curve around <b>{pk['weekend_hour']}:00</b> "
+           f"(<b>{n(pk['weekend'])}</b>/hr; <b>{n(wk['weekend_mean'])}</b>/day). Weekdays were busier in <b>{wk['pct_weeks_weekday_higher']:.1f}%</b> "
+           f"of {wk['weeks']} weeks (95% CI: <b>{n(wk['ci_low'])}-{n(wk['ci_high'])}</b>/day)."),
+         P(f"<b>Sidewalk hourly split (Figure 4).</b> Comparing 2024 and 2026 weekdays reveals a sharp directional shift: "
+           f"in 2026, morning commuters favor the West pathway (<b>{n(side['2026|8']['West'])}</b> vs. <b>{n(side['2026|8']['East'])}</b>/hr "
+           f"at 08:00), whereas evening commuters favor the East pathway (<b>{n(side['2026|17']['East'])}</b> vs. "
+           f"<b>{n(side['2026|17']['West'])}</b>/hr at 17:00), reversing 2024's West-dominant evening peak.")
+     ], [.5, .5], gap=10),
+     P("Sidewalk Distribution Shift", HEAD),
      shot(T, "fig5_west_share"),
-     P(f"<b>Sidewalk distribution.</b> Weekly West-sidewalk shares (Figure 5) reveal two abrupt structural breaks. The West sidewalk "
-       f"carried <b>{per[0]['west_share_pct']:.0f}%</b> of crossings from January 2023 through June 2025, dropped sharply to "
-       f"<b>{per[1]['west_share_pct']:.0f}%</b> from July 2025 to 11 January 2026, and then stabilized at <b>{per[2]['west_share_pct']:.0f}%</b> "
-       "from 12 January 2026 onward. Although the dataset records no explanation, the sudden step changes—plus identical hourly "
-       "counts on two consecutive Wednesdays right after the July shift—point to a recording break rather than rider behavior, "
-       "so pre- and post-July 2025 sidewalk shares should not be compared directly."),
+     P(f"Weekly West-sidewalk shares (Figure 5) show two abrupt structural breaks. The West sidewalk carried "
+       f"<b>{per[0]['west_share_pct']:.0f}%</b> of crossings from January 2023 through June 2025, dropped sharply to "
+       f"<b>{per[1]['west_share_pct']:.0f}%</b> from July 2025 to 11 January 2026, and stabilized at <b>{per[2]['west_share_pct']:.0f}%</b> "
+       "from 12 January 2026 onward. Although the dataset records no explanation, the sudden steps—plus identical hourly counts on two "
+       "consecutive Wednesdays after the July shift—indicate a recording break rather than rider behavior, so pre- and post-July 2025 "
+       "sidewalk shares should not be compared directly."),
      P("Findings and Recommendations", HEAD),
      table([["Key Insight", "What It Means", "Recommended Action"],
             [f"Five weekday commuting hours (07:00-08:00 and 16:00-18:00) carry {f['five_peak_hours_share']:.0f}% of weekday crossings.",

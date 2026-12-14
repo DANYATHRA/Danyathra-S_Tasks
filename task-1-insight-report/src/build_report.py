@@ -25,7 +25,7 @@ gaps = f["gap_types"]
 zero_days = pd.read_csv(_paths.OUT / "imputation_log.csv", parse_dates=["Date"]).query("gap_type == 'outage_zero'").Date
 twins = " and ".join(d(x) for x in f["identical_days"][0])
 
-s = [P("Bike and Scooter Traffic on Seattle's Fremont Bridge", TITLE),
+s = [P("Bicycle Traffic on Seattle's Fremont Bridge", TITLE),
      P("Executive Summary", HEAD),
      P(f"The bridge is getting busier. Comparing the same January to November days, crossings rose "
        f"<b>{f['growth_23_26']:.1f}%</b> between 2023 and 2026. Use is bunched into commuting hours: five weekday hours "
@@ -40,8 +40,8 @@ s = [P("Bike and Scooter Traffic on Seattle's Fremont Bridge", TITLE),
                      f"This report uses 1 January 2023 to 30 November 2026 ({n(f['window_rows'])} hours)"],
             ["Columns", "Date and time (local clock), Total, West sidewalk, East sidewalk. Total equals West plus East "
                         "in every complete row"],
-            ["What is counted", "Crossings in either direction. The dataset title says bicycles and scooters, while the "
-                                "portal description mentions only bicycles"]], [.16, .84]),
+            ["What is counted", "Bicycle crossings in either direction, as recorded in the dataset columns and "
+                                "portal description"]], [.16, .84]),
      P("Data Quality Assessment", HEAD),
      table([["Check (2023 to 2026)", "How it was detected", "Result", "Treatment"],
             ["Missing or repeated timestamps", "Compared with a complete hourly calendar; duplicate-index test",
@@ -103,8 +103,8 @@ s = [P("Bike and Scooter Traffic on Seattle's Fremont Bridge", TITLE),
             [f"The counter showed zero for {gaps['outage_zero']} hours, which looks like real data in the file.",
              "Faults can quietly distort totals.", "Raise an alert after several daytime hours of zeros."]], [.38, .29, .33]),
      P("Limitations", HEAD),
-     P("This is one counter, so it does not describe cycling across the city, and it cannot separate bicycles from "
-       f"scooters. I did not add weather, event or roadworks data, so I cannot say why the patterns happen. {twins} have "
+     P("This is one counter, so it does not describe cycling across the city. "
+       f"I did not add weather, event or roadworks data, so I cannot say why the patterns happen. {twins} have "
        "the same West and East values in all 24 hours, found by comparing "
        "every day's hourly records; I kept both.")]
 

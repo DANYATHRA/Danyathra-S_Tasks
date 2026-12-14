@@ -18,7 +18,6 @@ parts = f["day_parts"]
 a18 = f["april18"]
 y = f["yearly"]
 season, ratio, side = f["season"], f["weekend_ratio"], f["side_peaks"]
-BLOG = "Seattle Bike Blog"
 
 d = lambda text: pd.Timestamp(text).strftime("%d %B %Y").lstrip("0")
 gaps = f["gap_types"]
@@ -53,7 +52,7 @@ s = [P("Bicycle Traffic on Seattle's Fremont Bridge", TITLE),
              "Left blank because local 02:00 does not exist."],
             ["Counter outage", "Flagged consecutive zero-total runs lasting 24 hours or longer.",
              f"{gaps['outage_zero']} hours ({zero_days.min().day}-{zero_days.max().day} {zero_days.max():%B %Y})",
-             f"Reclassified as missing; aligns with a {BLOG} fault report."],
+             "Reclassified as missing; 133 consecutive zero hours indicate an outage."],
             ["Invalid values", "Tested for negative counts and rows where Total differed from West + East.",
              "0 invalid records", "Valid short nighttime zeros were retained."],
             ["Unusual days", "Applied a robust MAD z-score (&gt;3.5) against the same weekday within +/-4 weeks.",
@@ -74,7 +73,7 @@ s = [P("Bicycle Traffic on Seattle's Fremont Bridge", TITLE),
        f"December (<b>{n(f['low_month'])}</b>/day). Across 327 matched January-November days each year, total volume grew from "
        f"<b>{n(y['2023']['total'])}</b> (2023) to <b>{n(y['2024']['total'])}</b> (2024, +{y['2024']['change_pct']:.1f}%), "
        f"<b>{n(y['2025']['total'])}</b> (2025, +{y['2025']['change_pct']:.1f}%), and <b>{n(y['2026']['total'])}</b> (2026, "
-       f"+{y['2026']['change_pct']:.1f}%), recovering past 2019's pre-pandemic total (<b>{n(f['annual']['2019'])}</b>) after "
+       f"+{y['2026']['change_pct']:.1f}%), surpassing 2019's prior peak (<b>{n(f['annual']['2019'])}</b>) after "
        f"dropping to <b>{n(f['annual']['2021'])}</b> in 2021."),
      PageBreak(),
      P("Hourly and Weekly Patterns", HEAD),
@@ -92,9 +91,9 @@ s = [P("Bicycle Traffic on Seattle's Fremont Bridge", TITLE),
      P(f"<b>Sidewalk distribution.</b> Weekly West-sidewalk shares (Figure 5) reveal two abrupt structural breaks. The West sidewalk "
        f"carried <b>{per[0]['west_share_pct']:.0f}%</b> of crossings from January 2023 through June 2025, dropped sharply to "
        f"<b>{per[1]['west_share_pct']:.0f}%</b> from July 2025 to 11 January 2026, and then stabilized at <b>{per[2]['west_share_pct']:.0f}%</b> "
-       f"from 12 January 2026 onward. Because {BLOG} reported that the legacy counter was removed after 28 June 2025 and replaced with "
-       "temporary units, these jumps likely reflect hardware changes rather than rider shifts—so pre- and post-July 2025 sidewalk "
-       "shares should not be compared directly."),
+       "from 12 January 2026 onward. Although the dataset records no explanation, the sudden step changes—plus identical hourly "
+       "counts on two consecutive Wednesdays right after the July shift—point to a recording break rather than rider behavior, "
+       "so pre- and post-July 2025 sidewalk shares should not be compared directly."),
      P("Findings and Recommendations", HEAD),
      table([["Key Insight", "What It Means", "Recommended Action"],
             [f"Five weekday commuting hours (07:00-08:00 and 16:00-18:00) carry {f['five_peak_hours_share']:.0f}% of weekday crossings.",
@@ -104,8 +103,8 @@ s = [P("Bicycle Traffic on Seattle's Fremont Bridge", TITLE),
              "Off-peak seasons expose less than half as many riders to detours or closures.",
              "Schedule non-urgent deck and pathway maintenance during winter or overnight."],
             [f"Matched-day ridership climbed {y['2026']['change_pct']:.1f}% in 2026 ({f['growth_23_26']:.1f}% overall since 2023).",
-             "Underlying demand is rising, though mid-2025 counter changes add calibration doubt.",
-             "Cross-check 2025-2026 growth against neighboring Seattle bicycle counters."],
+             "Underlying demand is rising, though the mid-2025 sidewalk shift adds measurement uncertainty.",
+             "Validate 2025-2026 growth totals alongside the post-July 2025 recording shift."],
             [f"Weekend volume rose from {ratio['2023']*100:.0f}% of weekday traffic in 2023 to {ratio['2026']*100:.0f}% in 2026.",
              "Recreational and non-commute riding is growing faster than weekday commuting.",
              "Account for midday weekend cyclists when planning weekend path closures."],
@@ -113,9 +112,10 @@ s = [P("Bicycle Traffic on Seattle's Fremont Bridge", TITLE),
              "Silent sensor failures distort daily and monthly totals unless flagged promptly.",
              "Trigger automated alerts whenever daytime counts remain at zero across consecutive hours."]], [.36, .31, .33]),
      P("Limitations", HEAD),
-     P("This dataset reflects a single bridge counter and cannot represent citywide cycling trends on its own. External drivers such as "
-       "weather, public events, and nearby roadworks were not modeled, so causal explanations for daily fluctuations remain unverified. "
-       f"Additionally, two consecutive Wednesdays (<b>{twins}</b>, immediately following the late-June 2025 sensor change) contain "
-       "identical hourly counts across all 24 hours on both sidewalks; both days were retained as recorded to preserve data integrity.")]
+     P("This dataset reflects only the hourly counts recorded at this bridge and contains no external weather, event, or "
+       "roadworks variables, so causal drivers behind daily fluctuations cannot be established from the data alone. "
+       f"Additionally, two consecutive Wednesdays (<b>{twins}</b>, immediately following the 1 July 2025 sidewalk-share shift) "
+       "contain identical hourly counts across all 24 hours on both sidewalks; both days were retained as recorded to preserve "
+       "data integrity.")]
 
 build(_paths.TASK / "report" / "task-1-insight-report.pdf", s, "Task 1: Insight Report | Danyathra S")

@@ -43,20 +43,22 @@ s = [P("Seven-Day Forecast of Fremont Bridge Crossings", TITLE),
        "on either sidewalk. I forecast daily totals because that is what was asked, and because a city team can "
        "use them to choose days for path work or to spot a suspicious reading."),
      P("Data Preparation", HEAD),
-     P(f"City of Seattle hourly counts from {day(first)} to {day(last)}, {n(len(daily))} days. I used local clock time, "
-       "sorted the rows and compared them with a complete hourly calendar; no timestamps were repeated or missing. The spring clock change leaves one blank hour each "
-       "year, which is expected. The autumn change shows only one 01:00 row, so it is unclear whether it holds one hour or "
-       f"two. A null test found {blank} blank hours on 18 April 2023. A rule for zero totals lasting 24 hours or more "
-       f"found {zero} hours in November 2026, when Seattle Bike Blog reported the counter broken."),
+     P(f"The dataset provides City of Seattle hourly bicycle counts from {day(first)} to {day(last)} ({n(len(daily))} days). "
+       "All timestamps were converted to naive local clock time, sorted chronologically, and checked against a complete hourly "
+       "calendar; no timestamps were repeated or missing. The spring DST change leaves one expected blank 02:00 hour each year, "
+       "while the autumn DST change records only one 01:00 row, leaving ambiguity over whether it spans one hour or two. A null "
+       f"check found {blank} blank hours on 18 April 2023, and a 24-hour zero-run rule flagged {zero} outage hours in November "
+       "2026, matching a reported sensor fault."),
      P("Missing-Value Imputation", HEAD),
      P("To choose how to estimate missing hours (imputation), I hid known hours and compared each method's MAE, the "
        "average miss in crossings per hour."),
      table([["Method (MAE: lower is better)", "11-hour gap", "5-day gap", "Uses later days?"]] +
            [[label, sim(S11, k), sim(S5, k), p] for label, k, p in methods], [.49, .17, .17, .17]),
-     P(f"I chose the method that did best without using later days. It does use other hours of the same day, which is safe "
-       f"because each forecast starts at midnight. It estimates {n(check[CH]['november_outage'])} crossings lost in November, "
-       f"more than the {n(BLOG_ESTIMATE)} published by the blog, so treat it as rough. Had I kept the zeros, the forecast "
-       f"for the week would be {n(f['zeros_total'])} instead of {n(f['week_total'])}."),
+     P("I selected the best-performing causal method—one that never uses future days. It relies only on earlier weeks and "
+       "observed hours from the same day, which remains valid because every forecast starts at midnight. This method estimates "
+       f"{n(check[CH]['november_outage'])} crossings lost during the November outage (higher than the {n(BLOG_ESTIMATE)} "
+       f"reported by Seattle Bike Blog, so it should be treated as approximate). Leaving those outage hours as zeros instead of "
+       f"imputing them would have pulled the December forecast down from {n(f['week_total'])} to {n(f['zeros_total'])}."),
      P("Time-Series Analysis", HEAD),
      shot(T_DIR, "fig1_exploration"),
      P(f"I separated the series (log scale) into trend, weekly and yearly parts with MSTL decomposition. On a 0 to 1 "
@@ -66,8 +68,8 @@ s = [P("Seven-Day Forecast of Fremont Bridge Crossings", TITLE),
        "need a series whose behaviour stays steady over time (stationarity). Two tests check this: ADF looks for evidence "
        "that it is steady and KPSS for evidence that it is not. At the 5% level they disagreed on the log series, and "
        "both indicated a steady series after subtracting the value from a week earlier. "
-       f"{f['stl_outliers']} days were flagged as unusual (robust score above 3.5 on the "
-       f"remainder of a weekly STL decomposition), {f['stl_outliers_holiday']} of them on holiday-related dates. I kept them all."),
+       f"Flagging unusual days (robust z-score above 3.5 on a weekly STL remainder) identified {f['stl_outliers']} atypical "
+       f"days—{f['stl_outliers_holiday']} near federal holidays—and all were retained to preserve real demand spikes."),
      PageBreak(),
      P("Models and Evaluation Design", HEAD),
      P("I compared two simple baselines with three models. <b>Naive</b> repeats the last day. <b>Seasonal naive</b> repeats "
@@ -93,14 +95,15 @@ rows = [["Date", "Forecast", "80% range", "Seasonal naive"]] + \
        [[t.strftime("%a %d %b"), n(r[chosen]), f"{n(r.lower_80)}-{n(r.upper_80)}", n(r[SN])] for t, r in fc.iterrows()] + \
        [["<b>Week</b>", f"<b>{n(f['week_total'])}</b>", "-", n(f["snaive_total"])]]
 s += [row([table(rows, [.14, .11, .16, .11]), shot(T_DIR, "fig3_forecast")], [.55, .45]),
-      P(f"{busy[0]:%A} and {busy[1]:%A} look busiest. {quiet[0]:%A} and {quiet[1]:%A} look quietest, so "
-        f"{quiet[0].day} or {quiet[1].day} December would suit path work. The 80% "
-        f"range is where a day's count should usually fall; on the test weeks it held the true value {f['coverage']:.0f}% of "
-        "the time. Seasonal naive shows a very low Thursday only because it copies Thanksgiving."),
-      P(f"<b>Hourly forecast (optional task).</b> I split each daily forecast into hours using the typical hourly shape of "
-        f"the past 8 weeks, with working days and days off handled separately. On the test weeks the average miss was "
-        f"{hm['MAE']:.1f} crossings an hour, against {hn['MAE']:.1f} for copying last week. What changed: one extra splitting "
-        "step, and a percentage score based on totals (WAPE), because many night hours are close to zero."),
+      P(f"Crossings are projected to peak on {busy[0]:%A} ({n(fc.loc[busy[0], chosen])}) and {busy[1]:%A} "
+        f"({n(fc.loc[busy[1], chosen])}), while {quiet[0]:%A} ({n(fc.loc[quiet[0], chosen])}) and {quiet[1]:%A} "
+        f"({n(fc.loc[quiet[1], chosen])}) are quietest—making {quiet[0].day} or {quiet[1].day} December ideal for path maintenance. "
+        f"The 80% prediction interval covered actual test counts {f['coverage']:.0f}% of the time, while the seasonal naive "
+        "baseline dips sharply on Thursday only because it copies the prior week's Thanksgiving holiday."),
+      P(f"<b>Hourly forecast (optional task).</b> Each daily forecast was disaggregated into hours using the average hourly "
+        "profile of the preceding 8 weeks, separated by working days and days off. On the test weeks, this achieved an MAE of "
+        f"{hm['MAE']:.1f} crossings/hour compared with {hn['MAE']:.1f} for the hourly seasonal naive baseline. Because near-zero "
+        "nighttime counts distort standard percentage errors, hourly accuracy is reported using WAPE (weighted absolute percentage error)."),
       P("Limitations and Future Work", HEAD),
       P("The model knows nothing about weather or events, the counter fault was only two weeks before the forecast, and new "
         "equipment in 2025 may make older data less comparable. The figures are planning estimates, not promises. Adding a "

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.DS_Store
+# datasets are downloaded or generated locally (see data/README.md)
+data/raw/*.csv
+data/processed/*.csv
+*.zip
+*.docx

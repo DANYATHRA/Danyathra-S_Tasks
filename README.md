@@ -13,8 +13,8 @@ Analyse hourly counter data from 1 January 2023 to 30 November 2026 and forecast
 1-7 December 2026, compared with a seasonal naive baseline. The hourly forecast is an optional stretch goal.
 
 ## Dataset
-City of Seattle Open Data, Fremont Bridge counter: hourly counts for the West and East pathways plus their total,
-from October 2012. The dataset title says bicycles and scooters; the portal description mentions bicycles only.
+City of Seattle Open Data, Fremont Bridge counter: hourly bicycle counts for the West and East pathways plus their total,
+from October 2012 (CSV columns record `Cyclist West Sidewalk`, `Cyclist East Sidewalk`, and `Total`).
 Download instructions: [data/README.md](data/README.md).
 
 ## Task 1: insights

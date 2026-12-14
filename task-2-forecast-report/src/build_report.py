@@ -39,8 +39,8 @@ quiet = fc[chosen].nsmallest(2).index.sort_values()
 
 s = [P("Seven-Day Forecast of Fremont Bridge Crossings", TITLE),
      P("Problem Statement", HEAD),
-     P("How many crossings will the bridge see on each day from <b>1 to 7 December 2026</b>? A crossing is one bicycle or "
-       "scooter on either sidewalk. I forecast daily totals because that is what was asked, and because a city team can "
+     P("How many crossings will the bridge see on each day from <b>1 to 7 December 2026</b>? A crossing is one bicycle "
+       "on either sidewalk. I forecast daily totals because that is what was asked, and because a city team can "
        "use them to choose days for path work or to spot a suspicious reading."),
      P("Data Preparation", HEAD),
      P(f"City of Seattle hourly counts from {day(first)} to {day(last)}, {n(len(daily))} days. I used local clock time, "

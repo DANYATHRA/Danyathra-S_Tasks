@@ -123,6 +123,3 @@ python task-2-forecast-report/src/build_report.py
 
 ## References
 - City of Seattle Open Data, dataset `65db-xm6k`: https://data.seattle.gov/Transportation/Fremont-Bridge-Combined-Bicycle-and-Scooter-Counter/65db-xm6k
-- Seattle Bike Blog, counter replacement (3 July 2025): https://www.seattlebikeblog.com/2025/07/03/sdot-is-replacing-the-13-year-old-fremont-bridge-bike-counter/
-- Seattle Bike Blog, 2026 record and November outage (25 November 2026): https://www.seattlebikeblog.com/2026/11/25/fremont-bridge-riders-break-annual-bike-and-scooter-trip-record-with-more-than-5-weeks-left-in-2026/
-- Seattle Bike Blog, missing-data estimate (7 December 2026): https://www.seattlebikeblog.com/2026/12/07/celebrate-the-fremont-bridge-bike-trip-record-with-ballard-fremont-green-streets-wednesday-morning/

@@ -1,0 +1,8 @@
+method,past_only,april_18,november_outage
+Previous week,True,594.0,13217.0
+Median of past 4 weeks,True,937.0,16213.0
+Median of past 8 weeks,True,847.0,18213.0
+"Past 4 weeks, scaled to the day",True,610.0,15704.0
+"Past 8 weeks, scaled to the day",True,624.0,17443.0
+Median of 2 weeks either side,False,1028.0,12660.0
+Linear time interpolation,False,181.0,1995.0

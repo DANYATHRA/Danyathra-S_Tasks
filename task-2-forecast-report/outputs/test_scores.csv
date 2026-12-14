@@ -1,0 +1,6 @@
+model,MAE,RMSE,MAPE,days
+Calendar ridge,778.94,897.37,23.88,57.0
+Holt-Winters,518.8,694.39,25.62,57.0
+Naive,911.56,1104.39,43.22,57.0
+SARIMA + calendar,564.38,655.31,19.57,57.0
+Seasonal naive,676.04,951.92,31.49,57.0

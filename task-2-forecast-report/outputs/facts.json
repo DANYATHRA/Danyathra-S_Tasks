@@ -1,0 +1,219 @@
+{
+  "strength": {
+    "weekly": 0.4891829811502323,
+    "annual": 0.7008053473866159,
+    "trend": 0.22314039490232884
+  },
+  "stationarity": {
+    "log level": {
+      "adf_p": 0.0447991874891282,
+      "kpss_p": 0.01
+    },
+    "seasonal difference (lag 7)": {
+      "adf_p": 1.2490628634732165e-17,
+      "kpss_p": 0.1
+    }
+  },
+  "stl_outliers": 270,
+  "stl_outliers_holiday": 29,
+  "acf1": 0.7175913074847307,
+  "acf7": 0.6905026264376549,
+  "chosen": "SARIMA + calendar",
+  "best_window": {
+    "Naive": "none",
+    "Seasonal naive": "none",
+    "Holt-Winters": "1 year",
+    "SARIMA + calendar": "all since 2023",
+    "Calendar ridge": "1 year"
+  },
+  "validation": {
+    "Calendar ridge|1 year": {
+      "MAE": 651.1619216002258,
+      "RMSE": 812.8047772215978,
+      "MAPE": 23.14235139249336,
+      "days": 630.0
+    },
+    "Calendar ridge|2 years": {
+      "MAE": 676.0630319997773,
+      "RMSE": 842.7811253249226,
+      "MAPE": 23.570857479874995,
+      "days": 630.0
+    },
+    "Calendar ridge|all since 2023": {
+      "MAE": 674.891046954084,
+      "RMSE": 842.1908259090064,
+      "MAPE": 23.64166101032425,
+      "days": 630.0
+    },
+    "Holt-Winters|1 year": {
+      "MAE": 608.8285695008346,
+      "RMSE": 815.5511856529466,
+      "MAPE": 24.91890149780277,
+      "days": 630.0
+    },
+    "Holt-Winters|2 years": {
+      "MAE": 624.5968310769953,
+      "RMSE": 835.9175516443695,
+      "MAPE": 25.51057212260351,
+      "days": 630.0
+    },
+    "Holt-Winters|all since 2023": {
+      "MAE": 640.6093863132028,
+      "RMSE": 851.6252966943798,
+      "MAPE": 25.903691251489896,
+      "days": 630.0
+    },
+    "Naive|none": {
+      "MAE": 887.5952380952381,
+      "RMSE": 1158.0587320961433,
+      "MAPE": 38.21469176946181,
+      "days": 630.0
+    },
+    "SARIMA + calendar|1 year": {
+      "MAE": 590.3366753935761,
+      "RMSE": 747.1799937070214,
+      "MAPE": 22.141300756350716,
+      "days": 630.0
+    },
+    "SARIMA + calendar|2 years": {
+      "MAE": 563.2820682404264,
+      "RMSE": 727.5191241425866,
+      "MAPE": 21.374370167928234,
+      "days": 630.0
+    },
+    "SARIMA + calendar|all since 2023": {
+      "MAE": 558.7614289427821,
+      "RMSE": 727.0385096235071,
+      "MAPE": 21.262736611374788,
+      "days": 630.0
+    },
+    "Seasonal naive|none": {
+      "MAE": 728.6047619047619,
+      "RMSE": 991.6747282585488,
+      "MAPE": 30.562006636798262,
+      "days": 630.0
+    }
+  },
+  "test": {
+    "Calendar ridge": {
+      "MAE": 778.9380144201111,
+      "RMSE": 897.3699401322708,
+      "MAPE": 23.87654884571491,
+      "days": 57.0
+    },
+    "Holt-Winters": {
+      "MAE": 518.8028486379965,
+      "RMSE": 694.3913817610758,
+      "MAPE": 25.618502032635774,
+      "days": 57.0
+    },
+    "Naive": {
+      "MAE": 911.561403508772,
+      "RMSE": 1104.3885900781195,
+      "MAPE": 43.2184862687464,
+      "days": 57.0
+    },
+    "SARIMA + calendar": {
+      "MAE": 564.382242640632,
+      "RMSE": 655.3062123508412,
+      "MAPE": 19.565044459182428,
+      "days": 57.0
+    },
+    "Seasonal naive": {
+      "MAE": 676.0350877192982,
+      "RMSE": 951.9162575581472,
+      "MAPE": 31.485042823708355,
+      "days": 57.0
+    }
+  },
+  "coverage": 87.71929824561403,
+  "test_bias": -278.07285831460746,
+  "weeks_beating_snaive": 4,
+  "strict_days": 51,
+  "strict_mae": 581.1386977990614,
+  "strict_snaive_mae": 662.4313725490196,
+  "december": {
+    "2024|SARIMA + calendar": 433.30629646861587,
+    "2024|Seasonal naive": 776.8571428571429,
+    "2025|SARIMA + calendar": 345.7257729317297,
+    "2025|Seasonal naive": 639.4285714285714
+  },
+  "residuals": {
+    "mean": 0.017924418384760023,
+    "acf1": 0.02311650797729718,
+    "ljungbox_p_lag14": 0.26890384264063144
+  },
+  "week_total": 13347.501264953895,
+  "snaive_total": 10772.0,
+  "zeros_total": 10542.14889238835,
+  "hourly": {
+    "Seasonal naive (hourly)": {
+      "MAE": 35.26976069615664,
+      "RMSE": 61.107099362171525,
+      "WAPE": 26.76583403498924,
+      "hours": 1379
+    },
+    "SARIMA x hourly profile": {
+      "MAE": 30.04959193939626,
+      "RMSE": 45.45452566747108,
+      "WAPE": 22.80430529704944,
+      "hours": 1379
+    }
+  },
+  "simulation": {
+    "11 hours (00:00-10:00)|Previous week": 22.101136363636364,
+    "11 hours (00:00-10:00)|Median of past 4 weeks": 20.019318181818182,
+    "11 hours (00:00-10:00)|Median of past 8 weeks": 22.23693181818182,
+    "11 hours (00:00-10:00)|Past 4 weeks, scaled to the day": 16.85310626755831,
+    "11 hours (00:00-10:00)|Past 8 weeks, scaled to the day": 16.27890815388128,
+    "11 hours (00:00-10:00)|Median of 2 weeks either side": 18.3375,
+    "11 hours (00:00-10:00)|Linear time interpolation": 77.62272727272727,
+    "5 whole days|Previous week": 35.63875,
+    "5 whole days|Median of past 4 weeks": 31.40520833333333,
+    "5 whole days|Median of past 8 weeks": 33.03,
+    "5 whole days|Past 4 weeks, scaled to the day": 31.40520833333333,
+    "5 whole days|Past 8 weeks, scaled to the day": 33.03,
+    "5 whole days|Median of 2 weeks either side": 28.9409375,
+    "5 whole days|Linear time interpolation": 110.91978305785123
+  },
+  "imputation_check": {
+    "Previous week": {
+      "past_only": true,
+      "april_18": 594.0,
+      "november_outage": 13217.0
+    },
+    "Median of past 4 weeks": {
+      "past_only": true,
+      "april_18": 937.0,
+      "november_outage": 16213.0
+    },
+    "Median of past 8 weeks": {
+      "past_only": true,
+      "april_18": 847.0,
+      "november_outage": 18213.0
+    },
+    "Past 4 weeks, scaled to the day": {
+      "past_only": true,
+      "april_18": 610.0,
+      "november_outage": 15704.0
+    },
+    "Past 8 weeks, scaled to the day": {
+      "past_only": true,
+      "april_18": 624.0,
+      "november_outage": 17443.0
+    },
+    "Median of 2 weeks either side": {
+      "past_only": false,
+      "april_18": 1028.0,
+      "november_outage": 12660.0
+    },
+    "Linear time interpolation": {
+      "past_only": false,
+      "april_18": 181.0,
+      "november_outage": 1995.0
+    }
+  },
+  "n_validation": 90,
+  "n_test": 9,
+  "min_scored": 375.0
+}

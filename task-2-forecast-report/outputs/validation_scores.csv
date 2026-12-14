@@ -1,0 +1,12 @@
+model,window,MAE,RMSE,MAPE,days
+Calendar ridge,1 year,651.16,812.8,23.14,630.0
+Calendar ridge,2 years,676.06,842.78,23.57,630.0
+Calendar ridge,all since 2023,674.89,842.19,23.64,630.0
+Holt-Winters,1 year,608.83,815.55,24.92,630.0
+Holt-Winters,2 years,624.6,835.92,25.51,630.0
+Holt-Winters,all since 2023,640.61,851.63,25.9,630.0
+Naive,none,887.6,1158.06,38.21,630.0
+SARIMA + calendar,1 year,590.34,747.18,22.14,630.0
+SARIMA + calendar,2 years,563.28,727.52,21.37,630.0
+SARIMA + calendar,all since 2023,558.76,727.04,21.26,630.0
+Seasonal naive,none,728.6,991.67,30.56,630.0

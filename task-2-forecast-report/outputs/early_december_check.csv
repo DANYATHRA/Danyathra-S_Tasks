@@ -1,0 +1,5 @@
+origin,model,MAE,RMSE,MAPE,days
+2024-12-03,SARIMA + calendar,433.31,492.15,28.28,7.0
+2024-12-03,Seasonal naive,776.86,917.54,50.86,7.0
+2025-12-02,SARIMA + calendar,345.73,398.43,18.35,7.0
+2025-12-02,Seasonal naive,639.43,752.62,36.01,7.0

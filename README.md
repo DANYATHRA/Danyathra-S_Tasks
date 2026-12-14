@@ -27,8 +27,8 @@ describe hourly, weekly, seasonal, long-term and sidewalk patterns from observed
 - Crossings on identical January-November days rose 38.9% from 2023 to 2026.
 - Five weekday hours carry 51% of weekday traffic.
 - The busiest month averages 2.9 times the quietest.
-- The West sidewalk share fell from 63% to 29% in July 2025, just after the old counter was reported removed.
-  The cause is not confirmed.
+- The West sidewalk share dropped abruptly from 63% to 29% in July 2025 and stabilized at 43% in January 2026
+  (observed in the dataset; the cause is not recorded in the data).
 
 ## Task 2: forecasting
 **Objectives:** forecast 7 days of daily totals, compare with the baseline, and show uncertainty.
@@ -67,7 +67,7 @@ Forecast for 1-7 December 2026: about 13,348 crossings.
 - Excluding days whose baseline value was imputed, the MAE gain falls to about 12%.
 - Test forecasts were low by about 278 crossings a day.
 - No weather, event or works data; one counter does not represent the city.
-- Counter equipment was reportedly replaced in 2025, so comparisons across that date need care.
+- Sidewalk shares shifted abruptly in July 2025 and January 2026, so comparisons across those dates need care.
 
 ## Repository structure
 ```

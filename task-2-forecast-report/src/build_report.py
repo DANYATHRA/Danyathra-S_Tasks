@@ -94,7 +94,7 @@ s = [P("Seven-Day Forecast of Fremont Bridge Crossings", TITLE),
 rows = [["Date", "Forecast", "80% range", "Seasonal naive"]] + \
        [[t.strftime("%a %d %b"), n(r[chosen]), f"{n(r.lower_80)}-{n(r.upper_80)}", n(r[SN])] for t, r in fc.iterrows()] + \
        [["<b>Week</b>", f"<b>{n(f['week_total'])}</b>", "-", n(f["snaive_total"])]]
-s += [row([table(rows, [.14, .11, .16, .11]), shot(T_DIR, "fig3_forecast")], [.55, .45]),
+s += [row([table(rows, [.13, .10, .15, .14]), shot(T_DIR, "fig3_forecast")], [.55, .45], gap=8),
       P(f"Crossings are projected to peak on {busy[0]:%A} ({n(fc.loc[busy[0], chosen])}) and {busy[1]:%A} "
         f"({n(fc.loc[busy[1], chosen])}), while {quiet[0]:%A} ({n(fc.loc[quiet[0], chosen])}) and {quiet[1]:%A} "
         f"({n(fc.loc[quiet[1], chosen])}) are quietest—making {quiet[0].day} or {quiet[1].day} December ideal for path maintenance. "

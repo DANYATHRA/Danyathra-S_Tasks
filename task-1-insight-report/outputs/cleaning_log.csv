@@ -1,0 +1,9 @@
+issue,action,hours_or_rows,reason
+Columns,"Renamed to Date, Total, West, East",all,Portal headers are very long
+Timestamps,Parsed and sorted,34320,The file is not in time order
+Analysis window,Kept 2023-01-01 to 2026-11-30,34320,Set by the assignment
+Zero run on both sidewalks,Set to missing,133,"Counter outage, not demand"
+Blank values,"Kept blank, then imputed",11,Value unknown
+Spring-forward 02:00,Left blank,4,That hour does not exist
+Lost hours,"Imputed: Past 4 weeks, scaled to the day",144,Best past-only method in the simulation; flagged in the 'imputed' column
+Unusual high or low days,Retained,see outliers.csv,No evidence they are recording errors

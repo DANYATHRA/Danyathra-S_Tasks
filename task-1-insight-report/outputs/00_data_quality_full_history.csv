@@ -1,0 +1,14 @@
+,value
+rows,124139
+expected_hours,124139
+absent_timestamps,0
+duplicate_rows,0
+duplicate_timestamps,0
+invalid_timestamps,0
+off_the_hour,0
+null_rows,30
+rows_with_only_some_counters_null,0
+zero_total_rows,2052
+negative_values,0
+non_integer_values,0
+total_not_west_plus_east,0

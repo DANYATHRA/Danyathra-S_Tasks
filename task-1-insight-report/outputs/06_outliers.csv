@@ -1,0 +1,60 @@
+date,total,typical,score,label
+2024-12-25,140.0,2472.0,-13.2,holiday period
+2023-12-25,105.0,1274.0,-11.5,holiday period
+2024-06-02,462.0,2655.0,-8.1,"low, cause not established"
+2024-01-13,232.0,1148.0,-7.4,"low, cause not established"
+2026-11-26,765.0,3832.0,-7.4,holiday period
+2025-12-25,375.0,1738.0,-7.1,holiday period
+2025-07-04,961.0,3603.0,-6.1,holiday period
+2025-02-06,681.0,2464.0,-6.0,"low, cause not established"
+2026-05-25,1338.0,4854.0,-6.0,holiday period
+2024-11-28,631.0,2278.0,-5.9,holiday period
+2023-04-09,376.0,1283.0,-5.7,"low, cause not established"
+2023-05-05,1019.0,3473.0,-5.7,"low, cause not established"
+2025-02-05,772.0,2611.0,-5.6,"low, cause not established"
+2025-11-27,541.0,1782.0,-5.5,holiday period
+2025-05-17,906.0,2926.0,-5.4,"low, cause not established"
+2024-12-26,730.0,2234.0,-5.2,holiday period
+2025-03-15,631.0,1947.0,-5.2,"low, cause not established"
+2024-01-27,444.0,1318.0,-5.0,"low, cause not established"
+2025-01-01,883.0,2522.0,-4.9,holiday period
+2024-08-24,1080.0,3054.0,-4.8,"low, cause not established"
+2024-12-27,565.0,1598.0,-4.8,holiday period
+2024-12-24,915.0,2556.0,-4.8,holiday period
+2023-11-23,718.0,2009.0,-4.8,holiday period
+2023-12-09,431.0,1196.0,-4.7,"low, cause not established"
+2024-03-10,489.0,1314.0,-4.6,"low, cause not established"
+2023-03-04,543.0,1426.0,-4.5,"low, cause not established"
+2023-04-16,564.0,1490.0,-4.5,"low, cause not established"
+2025-10-26,616.0,1606.0,-4.4,"low, cause not established"
+2026-02-07,707.0,1778.0,-4.3,"low, cause not established"
+2024-12-29,435.0,1082.0,-4.2,holiday period
+2023-12-27,796.0,1961.0,-4.2,holiday period
+2023-12-22,537.0,1328.0,-4.2,"low, cause not established"
+2026-04-11,1386.0,3404.0,-4.2,"low, cause not established"
+2024-08-23,1397.0,3378.0,-4.1,"low, cause not established"
+2024-12-22,399.0,962.0,-4.1,"low, cause not established"
+2023-01-21,444.0,1064.0,-4.1,"low, cause not established"
+2026-11-25,1577.0,3719.0,-4.0,"low, cause not established"
+2024-01-15,593.0,1403.0,-4.0,holiday period
+2023-06-09,1474.0,3505.0,-4.0,"low, cause not established"
+2026-09-13,1364.0,3138.0,-3.9,"low, cause not established"
+2024-01-12,620.0,1442.0,-3.9,"low, cause not established"
+2023-02-20,653.0,1512.0,-3.9,holiday period
+2025-10-25,942.0,2142.0,-3.8,"low, cause not established"
+2024-05-21,1643.0,3748.0,-3.8,"low, cause not established"
+2023-06-10,1330.0,2922.0,-3.7,"low, cause not established"
+2023-06-18,1299.0,2870.0,-3.7,"low, cause not established"
+2024-05-04,1039.0,2241.0,-3.6,"low, cause not established"
+2025-08-15,1646.0,3562.0,-3.6,"low, cause not established"
+2026-04-14,1893.0,4085.0,-3.6,"low, cause not established"
+2026-11-27,1047.0,2235.0,-3.5,"low, cause not established"
+2026-01-18,2008.0,929.0,3.5,"high, cause not established"
+2024-02-04,1543.0,706.0,3.6,"high, cause not established"
+2026-01-16,4141.0,1874.0,3.6,"high, cause not established"
+2024-03-17,2942.0,1314.0,3.7,"high, cause not established"
+2023-03-18,2782.0,1207.0,3.8,"high, cause not established"
+2025-04-05,4609.0,1953.0,3.9,"high, cause not established"
+2025-01-11,1549.0,634.0,4.1,"high, cause not established"
+2024-03-16,3366.0,1238.0,4.6,"high, cause not established"
+2025-03-01,2315.0,761.0,5.1,"high, cause not established"

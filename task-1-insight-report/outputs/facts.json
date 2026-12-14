@@ -1,0 +1,228 @@
+{
+  "raw": {
+    "rows": 124139,
+    "columns": 4,
+    "column_names": [
+      "Date",
+      "Fremont Bridge Sidewalks, south of N 34th St Total",
+      "Fremont Bridge Sidewalks, south of N 34th St Cyclist West Sidewalk",
+      "Fremont Bridge Sidewalks, south of N 34th St Cyclist East Sidewalk"
+    ],
+    "raw_dtypes": {
+      "Date": "str",
+      "Fremont Bridge Sidewalks, south of N 34th St Total": "float64",
+      "Fremont Bridge Sidewalks, south of N 34th St Cyclist West Sidewalk": "float64",
+      "Fremont Bridge Sidewalks, south of N 34th St Cyclist East Sidewalk": "float64"
+    },
+    "first": "2012-10-02 13:00:00",
+    "last": "2026-11-30 23:00:00",
+    "usual_step": "0 days 01:00:00",
+    "timezone_in_file": "none (naive local clock time)",
+    "file_was_time_sorted": false,
+    "sha256": "0c83be54f186610ac456be7f0d4d4aa83b8e3cf9974fa946bdf6d42a352f9a1e"
+  },
+  "history": {
+    "rows": 124139,
+    "expected_hours": 124139,
+    "absent_timestamps": 0,
+    "duplicate_rows": 0,
+    "duplicate_timestamps": 0,
+    "invalid_timestamps": 0,
+    "off_the_hour": 0,
+    "null_rows": 30,
+    "rows_with_only_some_counters_null": 0,
+    "zero_total_rows": 2052,
+    "negative_values": 0,
+    "non_integer_values": 0,
+    "total_not_west_plus_east": 0
+  },
+  "window_rows": 34320,
+  "complete_days": 1423,
+  "gap_types": {
+    "observed": 34172,
+    "outage_zero": 133,
+    "null": 11,
+    "dst_null": 4
+  },
+  "april18": {
+    "observed": 1215.0,
+    "imputed": 610.0,
+    "other_mornings": [
+      1003.0,
+      594.0,
+      1073.0
+    ]
+  },
+  "outage_imputed": 15704.0,
+  "outage_imputed_two_sided": 12660.0,
+  "simulation": {
+    "11 hours (00:00-10:00)|Previous week": 22.101136363636364,
+    "11 hours (00:00-10:00)|Median of past 4 weeks": 20.019318181818182,
+    "11 hours (00:00-10:00)|Median of past 8 weeks": 22.23693181818182,
+    "11 hours (00:00-10:00)|Past 4 weeks, scaled to the day": 16.85310626755831,
+    "11 hours (00:00-10:00)|Past 8 weeks, scaled to the day": 16.27890815388128,
+    "11 hours (00:00-10:00)|Median of 2 weeks either side": 18.3375,
+    "11 hours (00:00-10:00)|Linear time interpolation": 77.62272727272727,
+    "5 whole days|Previous week": 35.63875,
+    "5 whole days|Median of past 4 weeks": 31.40520833333333,
+    "5 whole days|Median of past 8 weeks": 33.03,
+    "5 whole days|Past 4 weeks, scaled to the day": 31.40520833333333,
+    "5 whole days|Past 8 weeks, scaled to the day": 33.03,
+    "5 whole days|Median of 2 weeks either side": 28.9409375,
+    "5 whole days|Linear time interpolation": 110.91978305785123
+  },
+  "outliers": {
+    "low, cause not established": 33,
+    "holiday period": 17,
+    "high, cause not established": 9
+  },
+  "identical_days": [
+    [
+      "2025-07-02",
+      "2025-07-09"
+    ]
+  ],
+  "yearly": {
+    "2023": {
+      "days": 327,
+      "total": 847854.0,
+      "daily_mean": 2592.8256880733943,
+      "change_pct": NaN
+    },
+    "2024": {
+      "days": 327,
+      "total": 874565.0,
+      "daily_mean": 2674.510703363914,
+      "change_pct": 3.15042448346059
+    },
+    "2025": {
+      "days": 327,
+      "total": 967097.0,
+      "daily_mean": 2957.4831804281343,
+      "change_pct": 10.58034565755548
+    },
+    "2026": {
+      "days": 327,
+      "total": 1177609.0,
+      "daily_mean": 3601.250764525994,
+      "change_pct": 21.767413196401186
+    }
+  },
+  "growth_23_26": 38.89289901327351,
+  "months_26_above_25": 11,
+  "season": {
+    "Autumn": 2794.346368715084,
+    "Spring": 2860.5940054495914,
+    "Summer": 3917.9184782608695,
+    "Winter": 1678.409090909091
+  },
+  "peak_month": 4062.048387096774,
+  "low_month": 1407.8924731182797,
+  "weekday": {
+    "weekday_mean": 3160.261811023622,
+    "weekend_mean": 2051.7371007371007,
+    "ci_low": 1017.9446182266009,
+    "ci_high": 1189.5467857142855,
+    "weeks": 203,
+    "pct_weeks_weekday_higher": 97.53694581280789
+  },
+  "weekend_ratio": {
+    "2023": 0.6362069270180862,
+    "2024": 0.642787228931088,
+    "2025": 0.6373382804102724,
+    "2026": 0.6748231747532779
+  },
+  "dow": [
+    2795.0,
+    3514.772277227723,
+    3439.0492610837437,
+    3348.8529411764707,
+    2706.2512315270938,
+    2183.6256157635466,
+    1920.4950980392157
+  ],
+  "peaks": {
+    "am_hour": 8,
+    "am": 370.6053149606299,
+    "pm_hour": 17,
+    "pm": 420.7514734774067,
+    "weekend_hour": 14,
+    "weekend": 190.18427518427518
+  },
+  "five_peak_hours_share": 51.00079162825262,
+  "day_parts": {
+    "weekday": {
+      "Night (00-05)": 2.1435219558203853,
+      "Morning (06-10)": 33.047915804846554,
+      "Midday (11-14)": 14.869692362527932,
+      "Afternoon peak (15-19)": 42.73966832648356,
+      "Evening (20-23)": 7.199201550321571
+    },
+    "weekend": {
+      "Night (00-05)": 3.635455070636718,
+      "Morning (06-10)": 17.15393629365658,
+      "Midday (11-14)": 34.820743585796485,
+      "Afternoon peak (15-19)": 35.42366337971745,
+      "Evening (20-23)": 8.966201670192763
+    }
+  },
+  "annual": {
+    "2012": 154649.0,
+    "2013": 928279.0,
+    "2014": 1006196.0,
+    "2015": 986502.0,
+    "2016": 982470.0,
+    "2017": 963135.0,
+    "2018": 1051880.0,
+    "2019": 1187146.0,
+    "2020": 772593.0,
+    "2021": 715630.0,
+    "2022": 797537.0,
+    "2023": 902926.0,
+    "2024": 933596.0,
+    "2025": 1029510.0,
+    "2026": 1182759.0
+  },
+  "periods": {
+    "Jan 2023 - Jun 2025": {
+      "West": 1483759.0,
+      "East": 856317.0,
+      "west_share_pct": 63.406444918882976,
+      "daily_correlation": 0.9267055534235611
+    },
+    "Jul 2025 - 11 Jan 2026": {
+      "West": 156255.0,
+      "East": 384391.0,
+      "west_share_pct": 28.90153631026587,
+      "daily_correlation": 0.9001736173735775
+    },
+    "12 Jan - Nov 2026": {
+      "West": 501586.0,
+      "East": 663575.0,
+      "west_share_pct": 43.04864306306167,
+      "daily_correlation": 0.9757083370100827
+    }
+  },
+  "side_peaks": {
+    "2024|8": {
+      "West": 208.65648854961833,
+      "East": 111.41984732824427
+    },
+    "2024|17": {
+      "West": 301.8206106870229,
+      "East": 104.36641221374046
+    },
+    "2026|8": {
+      "West": 318.4786324786325,
+      "East": 111.33760683760684
+    },
+    "2026|17": {
+      "West": 126.93191489361702,
+      "East": 394.3829787234043
+    }
+  },
+  "lowest_day": [
+    "2023-12-25",
+    105.0
+  ]
+}

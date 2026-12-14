@@ -1,0 +1,5 @@
+date,weekday,rows,null_total,null_west,null_east,total_00_to_10,total_11_to_23
+2023-04-04,Tuesday,24,0,0,0,1003.0,2084.0
+2023-04-11,Tuesday,24,0,0,0,594.0,1421.0
+2023-04-18,Tuesday,24,11,11,11,,1215.0
+2023-04-25,Tuesday,24,0,0,0,1073.0,2322.0

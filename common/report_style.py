@@ -32,7 +32,7 @@ def P(text, style=BODY):
 
 def table(rows, widths):
     data = [[P(str(c), BOLD if i == 0 else CELL) for c in r] for i, r in enumerate(rows)]
-    t = Table(data, colWidths=[w * WIDTH for w in widths], spaceBefore=2, spaceAfter=5)
+    t = Table(data, colWidths=[w * WIDTH for w in widths], spaceBefore=2, spaceAfter=5, hAlign="LEFT")
     t.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, 0), NAVY), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
         ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, PALE]),
@@ -47,14 +47,17 @@ def shot(task, name):
     path = task / "visuals" / "screenshots" / f"{name}.png"
     w, h = ImageReader(str(path)).getSize()
     k = 72 / (96 * SCALE_FACTOR) * SHOT_SCALE * SHRINK.get(name, 1)
-    return Image(str(path), width=w * k, height=h * k)
+    return Image(str(path), width=w * k, height=h * k, hAlign="LEFT")
 
 
-def row(cells, widths):
+def row(cells, widths, gap=0):
     """Figures or tables next to each other, aligned at the top."""
-    t = Table([cells], colWidths=[w * WIDTH for w in widths])
-    t.setStyle(TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-                           ("VALIGN", (0, 0), (-1, -1), "TOP")]))
+    t = Table([cells], colWidths=[w * WIDTH for w in widths], hAlign="LEFT")
+    styles = [("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+              ("VALIGN", (0, 0), (-1, -1), "TOP")]
+    if gap and len(cells) > 1:
+        styles.append(("RIGHTPADDING", (0, 0), (-2, -1), gap))
+    t.setStyle(TableStyle(styles))
     return t
 
 
